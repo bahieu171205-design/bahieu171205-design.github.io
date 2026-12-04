@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Bá Hiếu — Portfolio</title>
+<meta name="description" content="Nguyễn Bá Hiếu, IT student. Projects in Java Spring Boot, Python, AI and image processing.">
+<style>
+  :root { --bg: #fff; --fg: #0a0a0a; --muted: #5c5c66; --line: #e8e8ec; --soft: #f4f4f5; --chip: #0a0a0a; --chip-fg: #fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #09090b; --fg: #fafafa; --muted: #a1a1aa; --line: #27272a; --soft: #18181b; --chip: #fafafa; --chip-fg: #09090b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 6px; }
+  main { max-width: 640px; margin: 0 auto; padding: 72px 24px 120px; }
+  section { margin-top: 56px; }
+  h2 { font-size: 20px; margin: 0 0 16px; letter-spacing: -.01em; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+
+  /* hero */
+  .hero { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .hero h1 { font-size: clamp(32px, 7vw, 46px); line-height: 1.1; letter-spacing: -.03em; margin: 0 0 10px; }
+  .hero p { font-size: 17px; color: var(--muted); max-width: 440px; }
+  .avatar { flex: none; width: 112px; height: 112px; border-radius: 50%; border: 1px solid var(--line); background: var(--soft);
+            display: grid; place-items: center; font-size: 34px; font-weight: 700; letter-spacing: -.02em; object-fit: cover; }
+
+  /* lists with a logo circle */
+  .item { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; }
+  .logo { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--soft);
+          display: grid; place-items: center; font-size: 13px; font-weight: 700; object-fit: cover; }
+  .item .body { flex: 1; min-width: 0; }
+  .item .row { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+  .item .row time { font-weight: 400; color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .item .sub { color: var(--muted); font-size: 14px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+  .chips li { background: var(--chip); color: var(--chip-fg); font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 6px; }
+  .chips.soft li { background: var(--soft); color: var(--fg); border: 1px solid var(--line); font-weight: 500; font-size: 11.5px; padding: 1px 8px; }
+
+  /* projects */
+  .projects-head { text-align: center; margin-bottom: 28px; }
+  .pill { display: inline-block; background: var(--chip); color: var(--chip-fg); font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 8px; margin-bottom: 12px; }
+  .projects-head h2 { font-size: clamp(26px, 5vw, 34px); letter-spacing: -.03em; margin-bottom: 8px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; transition: box-shadow .2s; }
+  .card:hover { box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+  .card:first-child { grid-column: 1 / -1; } /* dự án nổi bật chiếm cả hàng, 5 thẻ không bị lẻ */
+  .card h3 { font-size: 16px; margin: 0; }
+  .card .meta { font-size: 12px; color: var(--muted); }
+  .card p { color: var(--muted); font-size: 13.5px; flex: 1; }
+  .card .links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .card .links a { background: var(--chip); color: var(--chip-fg); text-decoration: none; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .hero { flex-direction: column-reverse; align-items: flex-start; }
+    .avatar { width: 88px; height: 88px; font-size: 28px; }
+  }
+
+  .contact { text-align: center; }
+  .contact p { max-width: 460px; margin: 0 auto; }
+  .contact a { font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+  @media print { .card:hover { box-shadow: none; } }
+  /* song ngữ: chỉ hiện bản khớp với <html lang> */
+  html[lang="en"] [data-l="vi"], html[lang="vi"] [data-l="en"] { display: none; }
+  .lang { position: fixed; top: 16px; right: 16px; z-index: 10; width: 124px; font: 600 12px/1 system-ui, sans-serif; } /* rộng cố định: nút và menu dài bằng nhau */
+  .lang button { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .lang button:hover { background: var(--soft); }
+  #lang-btn { width: 100%; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; }
+  #lang-btn::after { content: "▾"; transition: transform .15s; }
+  #lang-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
+  #lang-menu { position: absolute; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 4px; list-style: none;
+               background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  #lang-menu button { width: 100%; text-align: left; border: 0; padding: 8px 10px; border-radius: 6px; white-space: nowrap;
+                      display: flex; justify-content: space-between; gap: 12px; }
+  #lang-menu button[aria-current="true"]::after { content: "✓"; }
+  @media (prefers-reduced-motion: reduce) { #lang-btn::after { transition: none; } }
+</style>
+</head>
+<body>
+<div class="lang">
+  <button id="lang-btn" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Language / Ngôn ngữ">
+    <span data-l="en">English</span><span data-l="vi">Tiếng Việt</span>
+  </button>
+  <ul id="lang-menu" hidden>
+    <li><button type="button" data-v="en" lang="en">English</button></li>
+    <li><button type="button" data-v="vi" lang="vi">Tiếng Việt</button></li>
+  </ul>
+</div>
+<main>
+
+  <header class="hero">
+    <div>
+      <h1><span data-l="en">Hi, I'm Hiếu&nbsp;👋</span><span data-l="vi">Xin chào, tôi là Hiếu&nbsp;👋</span></h1>
+      <p><span data-l="en">IT student who likes building software that works and is easy to understand: from Java web apps to a Chinese chess AI and image recognition.</span><span data-l="vi">Sinh viên CNTT, thích xây phần mềm chạy được và dễ hiểu: từ web app Java đến AI cờ tướng và nhận dạng ảnh.</span></p>
+    </div>
+    <img class="avatar" src="avatar.jpg" alt="Nguyễn Bá Hiếu" width="112" height="112">
+  </header>
+
+  <section aria-labelledby="about-h">
+    <h2 id="about-h"><span data-l="en">About</span><span data-l="vi">Giới thiệu</span></h2>
+    <p class="muted"><span data-l="en">I'm <b>Nguyễn Bá Hiếu</b>, a 4th-year Information Technology student. I enjoy taking a problem all the way to a finished product, with a usable interface, tests, and documentation others can follow. My recent projects range from Java backends (Spring Boot, security, role-based access) and AI algorithms (Minimax, Alpha–Beta) to image processing (OpenCV, k-NN implemented from scratch in NumPy). I'm currently looking for an internship.</span><span data-l="vi">Tôi là <b>Nguyễn Bá Hiếu</b>, sinh viên năm 4 ngành Công nghệ thông tin. Tôi thích đi từ đề bài đến một sản phẩm hoàn chỉnh, có giao diện, có kiểm thử và có tài liệu để người khác đọc được. Các dự án gần đây trải từ backend Java (Spring Boot, bảo mật, phân quyền), thuật toán AI (Minimax, Alpha–Beta) đến xử lý ảnh (OpenCV, k-NN tự cài bằng NumPy). Tôi đang tìm cơ hội thực tập.</span></p>
+  </section>
+
+  <section aria-labelledby="edu-h">
+    <h2 id="edu-h"><span data-l="en">Education</span><span data-l="vi">Học vấn</span></h2>
+    <div class="item">
+      <img class="logo" src="eaut-logo.png" alt="" width="44" height="44">
+      <div class="body">
+        <div class="row"><span><span data-l="en">East Asia University of Technology</span><span data-l="vi">Đại học Công nghệ Đông Á</span></span><time>2023 – <span data-l="en">Present</span><span data-l="vi">nay</span></time></div>
+        <div class="sub"><span data-l="en">Information Technology · 4th-year student</span><span data-l="vi">Ngành Công nghệ thông tin · Sinh viên năm 4</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <h2 id="skills-h"><span data-l="en">Skills</span><span data-l="vi">Kỹ năng</span></h2>
+    <ul class="chips">
+      <li>Java</li><li>Python</li><li>JavaScript</li><li>HTML/CSS</li><li>SQL</li>
+      <li>Spring Boot</li><li>Spring Security</li><li>JPA</li><li>Thymeleaf</li><li>MySQL</li>
+      <li>NumPy</li><li>OpenCV</li><li>Pygame</li><li>Tkinter</li><li>pytest</li><li>Git</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="projects-h">
+    <div class="projects-head">
+      <span class="pill"><span data-l="en">Projects</span><span data-l="vi">Dự án</span></span>
+      <h2 id="projects-h"><span data-l="en">Things I've built</span><span data-l="vi">Những gì tôi đã làm</span></h2>
+      <p class="muted"><span data-l="en">From management web apps to game AI and image recognition. All source code is on GitHub.</span><span data-l="vi">Từ web app quản lý đến game AI và nhận dạng ảnh. Mã nguồn đều có trên GitHub.</span></p>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <h3>DocuLib</h3>
+        <div class="meta"><span data-l="en">Document management web app</span><span data-l="vi">Web app quản lý tài liệu</span></div>
+        <p><span data-l="en">Catalogs a shared document library with a 5-step, fully logged approval workflow. BCrypt login, CSRF protection, role-based access, and optimistic locking to prevent lost updates.</span><span data-l="vi">Biên mục kho tài liệu dùng chung, quy trình duyệt 5 bước có nhật ký. Đăng nhập BCrypt, CSRF, phân quyền theo vai trò, khóa lạc quan chống ghi đè.</span></p>
+        <ul class="chips soft"><li>Java 21</li><li>Spring Boot</li><li>JPA</li><li>MySQL</li></ul>
+        <div class="links"><a href="https://github.com/bahieu171205-design/JAVA-Project" target="_blank" rel="noopener">Source</a></div>
+      </article>
+
+      <article class="card">
+        <h3><span data-l="en">Chinese Chess AI</span><span data-l="vi">Cờ tướng AI</span></h3>
+        <div class="meta"><span data-l="en">Artificial Intelligence course project</span><span data-l="vi">Đồ án môn Trí tuệ nhân tạo</span></div>
+        <p><span data-l="en">Player vs. player or player vs. computer. The AI searches with Minimax implemented via backtracking; Alpha–Beta pruning can be toggled in the UI to compare nodes visited.</span><span data-l="vi">Chơi Người–Người hoặc Người–Máy. Máy tìm nước bằng Minimax cài theo Backtracking, bật/tắt Alpha–Beta trên giao diện để so số nút đã duyệt.</span></p>
+        <ul class="chips soft"><li>Python</li><li>Pygame</li><li>Minimax</li></ul>
+        <div class="links"><a href="https://github.com/bahieu171205-design/AI-Project" target="_blank" rel="noopener">Source</a></div>
+      </article>
+
+      <article class="card">
+        <h3><span data-l="en">Chinese Flashcards</span><span data-l="vi">Flashcard Tiếng Trung</span></h3>
+        <div class="meta"><span data-l="en">Vocabulary learning PWA</span><span data-l="vi">PWA học từ vựng</span></div>
+        <p><span data-l="en">Installable on phones. A Python server syncs progress per account, plus a practice game built with Pygame.</span><span data-l="vi">Cài được lên điện thoại. Server Python lưu tiến độ theo tài khoản, kèm bản game luyện tập viết bằng Pygame.</span></p>
+        <ul class="chips soft"><li>JavaScript</li><li>Python</li><li>PWA</li></ul>
+        <div class="links">
+          <a href="https://bahieu171205-design.github.io/flashcard-tieng-trung/" target="_blank" rel="noopener">Demo</a>
+          <a href="https://github.com/bahieu171205-design/flashcard-tieng-trung" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><span data-l="en">Animal Classifier (k-NN)</span><span data-l="vi">Phân loại động vật k-NN</span></h3>
+        <div class="meta"><span data-l="en">Team project · Image processing</span><span data-l="vi">Đồ án nhóm · Xử lý ảnh</span></div>
+        <p><span data-l="en">Classifies 6 animal groups: a CNN extracts features and k-NN makes the decision. A desktop app shows the nearest-neighbour training images.</span><span data-l="vi">Phân loại 6 nhóm động vật: CNN trích đặc trưng, k-NN ra quyết định. App desktop hiển thị các ảnh láng giềng gần nhất.</span></p>
+        <ul class="chips soft"><li>Python</li><li>k-NN</li><li>Tkinter</li></ul>
+        <div class="links"><a href="https://github.com/bahieu171205-design/Animal-KNN" target="_blank" rel="noopener">Source</a></div>
+      </article>
+
+      <article class="card">
+        <h3><span data-l="en">Pet Breed Classifier</span><span data-l="vi">Nhận dạng giống thú cưng</span></h3>
+        <div class="meta"><span data-l="en">Team project · Image processing</span><span data-l="vi">Đồ án nhóm · Xử lý ảnh</span></div>
+        <p><span data-l="en">Recognizes 5 cat/dog breeds (Oxford-IIIT Pet) from color and shape features. GrabCut segmentation; k-NN and evaluation implemented from scratch in NumPy.</span><span data-l="vi">5 giống chó/mèo (Oxford-IIIT Pet) từ đặc trưng màu và hình dạng. GrabCut tách nền, k-NN và phần đánh giá tự cài bằng NumPy.</span></p>
+        <ul class="chips soft"><li>NumPy</li><li>OpenCV</li><li>pytest</li></ul>
+        <div class="links"><a href="https://github.com/bahieu171205-design/pet-classifier-knn" target="_blank" rel="noopener">Source</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-h">
+    <span class="pill"><span data-l="en">Contact</span><span data-l="vi">Liên hệ</span></span>
+    <h2 id="contact-h"><span data-l="en">Get in touch</span><span data-l="vi">Liên lạc với tôi</span></h2>
+    <p class="muted"><span data-l="en">Email me at</span><span data-l="vi">Gửi email tới</span> <a href="mailto:bahieu171205@gmail.com">bahieu171205@gmail.com</a> <span data-l="en">or find more on</span><span data-l="vi">hoặc xem thêm trên</span> <a href="https://github.com/bahieu171205-design" target="_blank" rel="noopener">GitHub</a>. <span data-l="en">I'll get back to you soon.</span><span data-l="vi">Tôi sẽ trả lời sớm.</span></p>
+  </section>
+
+</main>
+<script>
+  // đổi <html lang> giữa en/vi; CSS lo phần ẩn hiện, localStorage nhớ lựa chọn
+  const root = document.documentElement;
+  const saved = localStorage.getItem('lang');
+  if (saved === 'vi' || saved === 'en') root.lang = saved;
+  const btn = document.getElementById('lang-btn'), menu = document.getElementById('lang-menu');
+  const opts = [...menu.querySelectorAll('button')];
+  const mark = () => opts.forEach(o => o.setAttribute('aria-current', o.dataset.v === root.lang));
+  const toggle = (open, kbd) => { menu.hidden = !open; btn.setAttribute('aria-expanded', open); if (open && kbd) menu.querySelector('[aria-current="true"]').focus(); };
+  mark();
+  btn.onclick = e => toggle(menu.hidden, e.detail === 0); // detail 0 = mở bằng phím: chuyển focus vào menu
+  opts.forEach(o => o.onclick = () => {
+    root.lang = o.dataset.v; localStorage.setItem('lang', root.lang);
+    mark(); toggle(false); btn.focus();
+  });
+  menu.onkeydown = e => {
+    const i = opts.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); opts[(i + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length].focus(); }
+  };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { toggle(false); btn.focus(); } });
+  document.addEventListener('click', e => { if (!e.target.closest('.lang')) toggle(false); });
+</script>
+</body>
+</html>
