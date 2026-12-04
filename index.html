@@ -47,7 +47,6 @@
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .card { border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; transition: box-shadow .2s; }
   .card:hover { box-shadow: 0 6px 24px rgba(0,0,0,.08); }
-  .card:first-child { grid-column: 1 / -1; } /* dự án nổi bật chiếm cả hàng, 5 thẻ không bị lẻ */
   .card h3 { font-size: 16px; margin: 0; }
   .card .meta { font-size: 12px; color: var(--muted); }
   .card p { color: var(--muted); font-size: 13.5px; flex: 1; }
@@ -123,6 +122,7 @@
       <li>Java</li><li>Python</li><li>JavaScript</li><li>HTML/CSS</li><li>SQL</li>
       <li>Spring Boot</li><li>Spring Security</li><li>JPA</li><li>Thymeleaf</li><li>MySQL</li>
       <li>NumPy</li><li>OpenCV</li><li>Pygame</li><li>Tkinter</li><li>pytest</li><li>Git</li>
+      <li>Claude Code</li><li>AI agents</li>
     </ul>
   </section>
 
@@ -161,13 +161,6 @@
         </div>
       </article>
 
-      <article class="card">
-        <h3><span data-l="en">Animal Classifier (k-NN)</span><span data-l="vi">Phân loại động vật k-NN</span></h3>
-        <div class="meta"><span data-l="en">Team project · Image processing</span><span data-l="vi">Đồ án nhóm · Xử lý ảnh</span></div>
-        <p><span data-l="en">Classifies 6 animal groups: a CNN extracts features and k-NN makes the decision. A desktop app shows the nearest-neighbour training images.</span><span data-l="vi">Phân loại 6 nhóm động vật: CNN trích đặc trưng, k-NN ra quyết định. App desktop hiển thị các ảnh láng giềng gần nhất.</span></p>
-        <ul class="chips soft"><li>Python</li><li>k-NN</li><li>Tkinter</li></ul>
-        <div class="links"><a href="https://github.com/bahieu171205-design/Animal-KNN" target="_blank" rel="noopener">Source</a></div>
-      </article>
 
       <article class="card">
         <h3><span data-l="en">Pet Breed Classifier</span><span data-l="vi">Nhận dạng giống thú cưng</span></h3>
