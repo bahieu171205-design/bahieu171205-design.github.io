@@ -47,6 +47,7 @@
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .card { border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; transition: box-shadow .2s; }
   .card:hover { box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+  .card:first-child { grid-column: 1 / -1; } /* dự án nổi bật chiếm cả hàng để 3 thẻ không bị lẻ */
   .card h3 { font-size: 16px; margin: 0; }
   .card .meta { font-size: 12px; color: var(--muted); }
   .card p { color: var(--muted); font-size: 13.5px; flex: 1; }
@@ -150,16 +151,6 @@
         <div class="links"><a href="https://github.com/bahieu171205-design/AI-Project" target="_blank" rel="noopener">Source</a></div>
       </article>
 
-      <article class="card">
-        <h3><span data-l="en">Chinese Flashcards</span><span data-l="vi">Flashcard Tiếng Trung</span></h3>
-        <div class="meta"><span data-l="en">Vocabulary learning PWA</span><span data-l="vi">PWA học từ vựng</span></div>
-        <p><span data-l="en">Installable on phones. A Python server syncs progress per account, plus a practice game built with Pygame.</span><span data-l="vi">Cài được lên điện thoại. Server Python lưu tiến độ theo tài khoản, kèm bản game luyện tập viết bằng Pygame.</span></p>
-        <ul class="chips soft"><li>JavaScript</li><li>Python</li><li>PWA</li></ul>
-        <div class="links">
-          <a href="https://bahieu171205-design.github.io/flashcard-tieng-trung/" target="_blank" rel="noopener">Demo</a>
-          <a href="https://github.com/bahieu171205-design/flashcard-tieng-trung" target="_blank" rel="noopener">Source</a>
-        </div>
-      </article>
 
 
       <article class="card">
