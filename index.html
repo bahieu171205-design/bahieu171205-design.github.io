@@ -47,7 +47,6 @@
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .card { border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; transition: box-shadow .2s; }
   .card:hover { box-shadow: 0 6px 24px rgba(0,0,0,.08); }
-  .card:first-child { grid-column: 1 / -1; } /* dự án nổi bật chiếm cả hàng để 3 thẻ không bị lẻ */
   .card h3 { font-size: 16px; margin: 0; }
   .card .meta { font-size: 12px; color: var(--muted); }
   .card p { color: var(--muted); font-size: 13.5px; flex: 1; }
@@ -121,7 +120,7 @@
     <h2 id="skills-h"><span data-l="en">Skills</span><span data-l="vi">Kỹ năng</span></h2>
     <ul class="chips">
       <li>Java</li><li>Python</li><li>JavaScript</li><li>HTML/CSS</li><li>SQL</li>
-      <li>Spring Boot</li><li>Spring Security</li><li>JPA</li><li>Thymeleaf</li><li>MySQL</li>
+      <li>Spring Boot</li><li>Spring Security</li><li>JPA</li><li>Thymeleaf</li><li>React</li><li>Node.js</li><li>Express</li><li>MySQL</li><li>SQLite</li>
       <li>NumPy</li><li>OpenCV</li><li>Pygame</li><li>Tkinter</li><li>pytest</li><li>Git</li>
       <li>Claude Code</li><li>AI agents</li>
     </ul>
@@ -141,6 +140,13 @@
         <p><span data-l="en">Catalogs a shared document library with a 5-step, fully logged approval workflow. BCrypt login, CSRF protection, role-based access, and optimistic locking to prevent lost updates.</span><span data-l="vi">Biên mục kho tài liệu dùng chung, quy trình duyệt 5 bước có nhật ký. Đăng nhập BCrypt, CSRF, phân quyền theo vai trò, khóa lạc quan chống ghi đè.</span></p>
         <ul class="chips soft"><li>Java 21</li><li>Spring Boot</li><li>JPA</li><li>MySQL</li></ul>
         <div class="links"><a href="https://github.com/bahieu171205-design/JAVA-Project" target="_blank" rel="noopener">Source</a></div>
+      </article>
+
+      <article class="card">
+        <h3>MyMelodies</h3>
+        <div class="meta"><span data-l="en">Music streaming web app · Software Engineering course project</span><span data-l="vi">Web app nghe nhạc trực tuyến · Đồ án chuyên ngành CNPM</span></div>
+        <p><span data-l="en">Streams music without downloads, with playlists, comments, and an admin dashboard with listening statistics. Single-page app, so playback continues across pages; light/dark themes on desktop, tablet, and phone.</span><span data-l="vi">Phát nhạc trực tuyến không cần tải về, có playlist, bình luận và trang quản trị thống kê lượt nghe. Ứng dụng một trang nên nhạc vẫn phát khi chuyển trang; chế độ sáng/tối, dùng được trên máy tính, máy tính bảng và điện thoại.</span></p>
+        <ul class="chips soft"><li>React</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>JWT</li></ul>
       </article>
 
       <article class="card">
